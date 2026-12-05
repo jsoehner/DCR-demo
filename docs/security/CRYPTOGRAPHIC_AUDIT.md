@@ -16,8 +16,8 @@
 | Evaluation Layer | Coverage / Status | Audit Confidence Assessment |
 |---|---|---|
 | **First-Party Code (`src/`, `scripts/`)** | **100% Audited** (4 Crypto Primitive(s) Inventoried across Python (4)) | 🟢 **HIGH** (Direct AST & SAST verified) |
-| **Third-Party Supply Chain** | **100.0%** (8 of 8 dependencies cataloged) | 🟢 HIGH (Known profiles assimilated) |
-| **Overall Audit Confidence Score** | **100.0%** | 🟢 HIGH (0 unassimilated supply chain dependencies) |
+| **Third-Party Supply Chain** | **88.9%** (8 of 9 dependencies cataloged) | 🟢 HIGH (Known profiles assimilated) |
+| **Overall Audit Confidence Score** | **90.0%** | 🟢 HIGH (1 unassimilated supply chain dependencies) |
 
 | **System OS Inventory** | **Pending Update** | 🟡 **Warning** (Local OS crypto components not yet inventoried) |
 
@@ -29,14 +29,22 @@
 
 | Component / Algorithm | Type / Primitive | Key Length / Curve | Recommended Target | Provenance / Context |
 |---|---|---|---|---|
-| **`private-key@47082b9a-1dd4-45c5-860d-8c67067e3475`**<br><sub>private-key@47082b9a-1dd4-45c5-860d-8c67067e3475</sub> | related-crypto-material / private-key | 2048 | **ML-DSA-65 / SLH-DSA X.509 Certificate & KMS Key Rotation** | First-Party Code (SAST/AST)<br>`setup.py` |
-| **`private-key@a43759b8-6813-4245-8922-9e3885024b63`**<br><sub>private-key@a43759b8-6813-4245-8922-9e3885024b63</sub> | related-crypto-material / private-key | 2048 | **ML-DSA-65 / SLH-DSA X.509 Certificate & KMS Key Rotation** | First-Party Code (SAST/AST)<br>`setup.py` |
+| **`private-key@b6855f99-e436-49f3-8ac2-8c0d717a40be`**<br><sub>private-key@b6855f99-e436-49f3-8ac2-8c0d717a40be</sub> | related-crypto-material / private-key | 2048 | **ML-DSA-65 / SLH-DSA X.509 Certificate & KMS Key Rotation** | First-Party Code (SAST/AST)<br>`setup.py` |
+| **`private-key@fb1534e9-cee0-462e-ac16-f856c59420c4`**<br><sub>private-key@fb1534e9-cee0-462e-ac16-f856c59420c4</sub> | related-crypto-material / private-key | 2048 | **ML-DSA-65 / SLH-DSA X.509 Certificate & KMS Key Rotation** | First-Party Code (SAST/AST)<br>`setup.py` |
+| **`private-key@c835fabd-d610-48b3-a1a1-49c9e541aff1`**<br><sub>private-key@c835fabd-d610-48b3-a1a1-49c9e541aff1</sub> | related-crypto-material / private-key | 2048 | **ML-DSA-65 / SLH-DSA X.509 Certificate & KMS Key Rotation** | First-Party Code (SAST/AST)<br>`setup.py` |
 | **`RSA-2048`**<br><sub>RSA-2048</sub> | algorithm / pke | 2048 | **ML-KEM-768 / Kyber (FIPS 203)** | First-Party Code (SAST/AST)<br>`setup.py`<br><br>`setup.py`<br><br>`setup.py`<br><br>`setup.py:168`<br><sub><code>self.private_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)</code></sub><br><br>`setup.py:253`<br><sub><code>self.ca_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)</code></sub><br><br>`setup.py:263`<br><sub><code>srv_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)</code></sub><br><br>`setup.py:14`<br><sub><code>from cryptography.hazmat.primitives.asymmetric import rsa</code></sub> |
-| **`private-key@cff7c5f8-9b3a-4c2e-9a3a-f5f416719c83`**<br><sub>private-key@cff7c5f8-9b3a-4c2e-9a3a-f5f416719c83</sub> | related-crypto-material / private-key | 2048 | **ML-DSA-65 / SLH-DSA X.509 Certificate & KMS Key Rotation** | First-Party Code (SAST/AST)<br>`setup.py` |
 
 ### 🔒 Classical Symmetric & Digest Assets
 
 > ℹ️ **No classical symmetric assets detected.**
+
+### ⚠️ Unassimilated Third-Party Binaries & Cryptographic Blind Spots
+
+> ℹ️ *The following third-party dependencies do not have verified upstream CBOM attestations in the catalog. They lower the audit confidence score until explicit CBOMs or attestations are published.* 
+
+| Dependency Name | Version | Package URL (purl) | Status |
+|---|---|---|---|
+| `dependabot/fetch-metadata` | v3.1.0 | `pkg:github/dependabot/fetch-metadata@v3.1.0` | 🟡 Unassimilated (No upstream CBOM) |
 
 ### ⚛️ Post-Quantum Cryptography (PQC) Modernization Roadmap
 
